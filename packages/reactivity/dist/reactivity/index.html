@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- <script type="module" src="./index.js"></script> -->
+
+<body>
+    <div id="app"></div>
+</body>
+
+
+<script type="module">
+    import { effect, reactive, ref, toRef, toRefs, computed } from './index.js'
+    // import { effect, reactive } from '/node_modules/@vue/reactivity/dist/reactivity.esm-browser.js'
+    const ogj = {
+        age: 18,
+        name: 'nsme',
+        flag: true,
+        info: {
+            name: 'info name'
+        }
+    }
+    const state = reactive(ogj)
+    effect(() => {
+        console.log(state.name)
+    })
+    // const state2 = reactive(ogj)
+    console.log(state);
+    // console.log(state === state2);
+
+
+    //调度器
+    /*     const runner = effect(() => {
+            // app.innerHTML = `<h1>my name is ${state.name}, age is ${state.age}</h1>`
+            app.innerHTML = state.flag ? `${state.name}  ${state.name} ${state.name}` : `${state.age}`
+            // effect(() => {
+            //     console.log('effect2', state.name);
+            // })
+    
+        }, {
+            scheduler() {
+                console.log('scheduler', '走自己的调度逻辑  再执行effect');
+                runner()//手动执行effect
+            }
+        }) */
+    //防止死循环
+    /* effect(
+        () => {
+            console.log(111)
+            app.innerHTML = state.name
+            state.name = Math.random()
+
+        }
+    ) */
+
+    //深层代理
+    /*  effect(() => {
+         app.innerHTML = state.info.name
+         console.log(state.info.name);
+     })
+     setTimeout(() => {
+         state.info.name = 'info name change'
+     }, 1000); */
+
+    // ref
+    // const data = ref(1)
+
+    /*   effect(() => {
+          console.log('data', data);
+          app.innerHTML = data.value
+      })
+      setTimeout(() => {
+          data.value++
+      }, 1000); */
+
+    // toRef
+    /*     const obj = reactive({
+            name: 'obj name',
+            age: 18
+        })
+        const name = toRef(obj, 'name')
+        effect(() => {
+            console.log('name', name.value);
+            app.innerHTML = name.value
+        })
+        setTimeout(() => {
+            obj.name = 'obj name change'
+        }, 1000); */
+
+    // toRefs
+    /*   const obj2 = reactive({
+          name: 'obj2 name',
+          age: 18
+      })
+      const { name: name2 } = toRefs(obj2)
+      effect(() => {
+          console.log('name2', name2.value);
+          app.innerHTML = name2.value
+      })
+      setTimeout(() => {
+          obj2.name = 'obj2 name change toRefs'
+      }, 1000); */
+
+    // 计算属性computed
+    const count = ref(1)
+    const doubleCount = computed(() => {
+        return count.value * 2
+    })
+    effect(() => {
+        console.log('doubleCount', doubleCount.value);
+        app.innerHTML = doubleCount.value
+    })
+    setTimeout(() => {
+        count.value++
+    }, 1000);
+</script>
+
+</html>
